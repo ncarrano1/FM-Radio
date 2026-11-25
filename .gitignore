@@ -1,0 +1,10 @@
+.DS_Store
+.history/
+.mcp-backups/
+*-backups/
+*.lck
+~*
+fp-info-cache
+freerouting.log
+firmware/.pio/
+firmware/.vscode/

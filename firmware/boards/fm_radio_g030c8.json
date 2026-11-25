@@ -1,0 +1,16 @@
+{
+  "build": {
+    "core": "stm32",
+    "cpu": "cortex-m0plus",
+    "extra_flags": "-DSTM32G0 -DSTM32G0xx -DSTM32G030xx",
+    "f_cpu": "16000000L",
+    "mcu": "stm32g030c8t6",
+    "product_line": "STM32G030xx"
+  },
+  "debug": { "default_tools": ["stlink"], "jlink_device": "STM32G030C8", "openocd_target": "stm32g0x", "svd_path": "STM32G030.svd" },
+  "frameworks": ["cmsis", "stm32cube"],
+  "name": "FM radio (STM32G030C8T6, last 2 KB flash page reserved for settings)",
+  "upload": { "maximum_ram_size": 8192, "maximum_size": 63488, "protocol": "stlink", "protocols": ["stlink", "jlink", "cmsis-dap", "blackmagic"] },
+  "url": "https://www.st.com/en/microcontrollers-microprocessors/stm32g030c8.html",
+  "vendor": "ST"
+}

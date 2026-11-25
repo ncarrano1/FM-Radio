@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "fm_radio")(type "KiCad")(uri "${KIPRJMOD}/fm_radio.pretty")(options "")(descr "FM radio project footprints"))
+)
