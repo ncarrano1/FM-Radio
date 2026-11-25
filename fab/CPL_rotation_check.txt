@@ -1,0 +1,82 @@
+CPL rotation check, fm_radio REV A, 2026-11-25
+Rotation in the CPL = KiCad rotation + offset. JLC footprint data came from the EasyEDA/LCSC library;
+only the Si4732 footprint could be fetched before the site blocked further requests.
+
+C7525429  offset   0  THT hand-solder: orientation fixed by the holes; KiCad rotation listed      BT1
+C15850    offset   0  non-polarised 2-pad part: rotation is not critical                          C1 C7 C10
+C15849    offset   0  non-polarised 2-pad part: rotation is not critical                          C2 C31 C34
+C19666    offset   0  non-polarised 2-pad part: rotation is not critical                          C3 C18
+C14663    offset   0  non-polarised 2-pad part: rotation is not critical                          C4 C6 C8 C11 C12 C19 C20 C21
+C21122    offset   0  non-polarised 2-pad part: rotation is not critical                          C5
+C3342     offset 180  standard KiCad-to-JLC correction applied; not checked against JLC footprint C9 C32 C33
+C1653     offset   0  non-polarised 2-pad part: rotation is not critical                          C13 C14
+C106246   offset   0  non-polarised 2-pad part: rotation is not critical                          C15
+C1623     offset   0  non-polarised 2-pad part: rotation is not critical                          C16 C17
+C57112    offset   0  non-polarised 2-pad part: rotation is not critical                          C22 C23 C24 C25
+C21120    offset   0  non-polarised 2-pad part: rotation is not critical                          C26
+C21117    offset   0  non-polarised 2-pad part: rotation is not critical                          C27 C28 C29 C30
+C20615802 offset   0  non-polarised 2-pad part: rotation is not critical                          D1
+C14709    offset   0  non-polarised 2-pad part: rotation is not critical                          FB1 FB2
+C496550   offset   0  CHECK IN JLC PREVIEW: no known correction; KiCad rotation listed            J1
+C668606   offset   0  CHECK IN JLC PREVIEW: no known correction; KiCad rotation listed            J2
+C2935458  offset   0  CHECK IN JLC PREVIEW: no known correction; KiCad rotation listed            J3
+C541851   offset   0  THT hand-solder: orientation fixed by the holes; KiCad rotation listed      J4
+C131337   offset   0  THT hand-solder: orientation fixed by the holes; KiCad rotation listed      J5
+C98080    offset   0  non-polarised 2-pad part: rotation is not critical                          L1
+C167879   offset   0  non-polarised 2-pad part: rotation is not critical                          L2
+C15127    offset 180  standard KiCad-to-JLC correction applied; not checked against JLC footprint Q1
+C25803    offset   0  non-polarised 2-pad part: rotation is not critical                          R1 R2 R3 R21 R26 R27 R31
+C25804    offset   0  non-polarised 2-pad part: rotation is not critical                          R4 R9 R10 R11 R12 R30
+C23162    offset   0  non-polarised 2-pad part: rotation is not critical                          R5 R6 R15 R16
+C22775    offset   0  non-polarised 2-pad part: rotation is not critical                          R7 R8 R13 R14
+C4184     offset   0  non-polarised 2-pad part: rotation is not critical                          R17 R18 R19 R20 R22 R24
+C25819    offset   0  non-polarised 2-pad part: rotation is not critical                          R23 R25
+C21190    offset   0  non-polarised 2-pad part: rotation is not critical                          R28 R29
+C2939726  offset   0  THT hand-solder: orientation fixed by the holes; KiCad rotation listed      SW1
+C470754   offset   0  THT hand-solder: orientation fixed by the holes; KiCad rotation listed      SW2 SW3
+C2155558  offset 270  verified against JLC footprint                                              U1
+C529329   offset 270  standard KiCad-to-JLC correction applied; not checked against JLC footprint U2
+C2862740  offset 180  standard KiCad-to-JLC correction applied; not checked against JLC footprint U3
+C7718     offset 270  standard KiCad-to-JLC correction applied; not checked against JLC footprint U4
+C141374   offset 270  standard KiCad-to-JLC correction applied; not checked against JLC footprint U5
+C32346    offset   0  non-polarised 2-pad part: rotation is not critical                          Y1
+
+Live JLC stock at export (need = 6 per unit quantity):
+C7525429  BH-AA-A1AJ029                qty  1 need   6 stock       117 expand THT  $0.5980 
+C15850    CL21A106KAYNNNE              qty  3 need  18 stock   9166741 base   SMT  $0.0310 
+C15849    CL10A105KB8NNNC              qty  3 need  18 stock  11609708 base   SMT  $0.0141 
+C19666    CL10A475KO8NNNC              qty  2 need  12 stock   2982941 base   SMT  $0.0169 
+C14663    CC0603KRX7R9BB104            qty  8 need  48 stock  50124759 base   SMT  $0.0052 
+C21122    CL10B223KB8NNNC              qty  1 need   6 stock   1039277 base   SMT  $0.0056 
+C3342     RVT1C221M0607                qty  3 need  18 stock    160888 expand SMT  $0.0358 
+C1653     CL10C220JB8NNNC              qty  2 need  12 stock   2607301 base   SMT  $0.0089 
+C106246   CC0603JRNPO9BN102            qty  1 need   6 stock   1182985 expand SMT  $0.0054 
+C1623     CL10B474KA8NNNC              qty  2 need  12 stock   1077886 base   SMT  $0.0092 
+C57112    0603B103K500NT               qty  4 need  24 stock   4233922 base   SMT  $0.0040 
+C21120    CL10B224KA8NNNC              qty  1 need   6 stock    828306 base   SMT  $0.0089 
+C21117    CL10B333KB8NNNC              qty  4 need  24 stock    744593 base   SMT  $0.0151 
+C20615802 H3V3SD3B                     qty  1 need   6 stock    533951 expand SMT  $0.0435 
+C14709    BLM18PG121SN1D               qty  2 need  12 stock   2317382 base   SMT  $0.0150 
+C496550   BWSMA-KE-P001                qty  1 need   6 stock     78325 expand SMT  $0.3146 
+C668606   PJ-342                       qty  1 need   6 stock     56216 expand SMT  $0.1763 
+C2935458  PZ127VS-12-10-H10-A38        qty  1 need   6 stock     72073 expand SMT  $0.1552 
+C541851   PM254V-11-04-H85             qty  1 need   6 stock     55845 expand THT  $0.0685 
+C131337   B2B-PH-K-S(LF)(SN)           qty  1 need   6 stock    340854 expand THT  $0.0336 
+C98080    LQW18AN56NJ00D               qty  1 need   6 stock     10409 expand SMT  $0.0770 
+C167879   FNR4030S100MT                qty  1 need   6 stock    160596 expand SMT  $0.0474 
+C15127    AO3401A                      qty  1 need   6 stock   1055904 base   SMT  $0.0821 
+C25803    0603WAF1003T5E               qty  7 need  42 stock  12281573 base   SMT  $0.0026 
+C25804    0603WAF1002T5E               qty  6 need  36 stock  40473462 base   SMT  $0.0017 
+C23162    0603WAF4701T5E               qty  4 need  24 stock  18334186 base   SMT  $0.0018 
+C22775    0603WAF1000T5E               qty  4 need  24 stock  12344344 base   SMT  $0.0017 
+C4184     0603WAF2002T5E               qty  6 need  36 stock   5241995 base   SMT  $0.0018 
+C25819    0603WAF4702T5E               qty  2 need  12 stock   2754652 base   SMT  $0.0036 
+C21190    0603WAF1001T5E               qty  2 need  12 stock  38302225 base   SMT  $0.0015 
+C2939726  SS12D07VG4 087               qty  1 need   6 stock    115421 expand THT  $0.0399 
+C470754   EC11E15244B2                 qty  2 need  12 stock      3999 expand THT  $2.0559 
+C2155558  SI4732-A10-GSR               qty  1 need   6 stock       228 expand SMT  $2.3230 
+C529329   STM32G030C8T6                qty  1 need   6 stock     42882 expand SMT  $1.2074 
+C2862740  TPS7A2033PDBVR               qty  1 need   6 stock     92868 expand SMT  $0.2032 
+C7718     TPA6211A1DGNR                qty  1 need   6 stock       427 expand SMT  $0.4833 
+C141374   LM4808MX/NOPB                qty  1 need   6 stock     15805 expand SMT  $0.4636 
+C32346    Q13FC13500004                qty  1 need   6 stock    549017 base   SMT  $0.1493 
