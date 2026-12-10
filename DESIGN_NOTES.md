@@ -59,7 +59,7 @@ Solid arrows are signals; dotted arrows are power.
 | TPA6211A1 (C7718) | Class-AB as required, fully differential, runs from 2.5-5.5 V straight off the battery. |
 | LM4808 (C141374) | The Si4732 outputs cannot drive headphones. Dual driver gives true stereo. |
 | Second EC11 instead of a pot | Volume is digital in the Si4732, so it can be stored in flash and tracks all outputs exactly. |
-| FS66W04100-H31 speaker (C19191053) | Best trade of sensitivity (95 dB), THD (5 % max) and size among JLC stock. JLC has no PCB-pin speaker of 40 mm or more, so it is bolted on and wired to J5. |
+| Visaton FRS 7 - 4 Ohm speaker (Art. No. 2011) | Replaces the FUET FS66W04100-H31 (LCSC C19191053) the board was laid out for, which was hard to source. Same 66 mm square frame and 53 mm hole pattern, so it bolts on unchanged. 4 ohm, Fs 220 Hz, 88 dB at 1 W / 1 m, 8 W, measured response published. JLC has no PCB-pin speaker of 40 mm or more, so it is bolted on and wired to J5. |
 | BH-AA-A1AJ029 (C7525429) | The only 3xAA PCB-pin holder in stock. |
 | AO3401A P-FET | Reverse-battery protection at about 0.03 V drop. |
 
@@ -69,7 +69,8 @@ Design-decision notes for each circuit block are printed on the schematic itself
 
 - Speaker amp gain 4 (L and R summed). Full volume gives 1.5 V peak, 0.29 W into 4 ohm.
 - Amp clips at 2.4 V peak on a 3.0 V battery: 4 dB margin typical, 3 dB worst case.
-- High-pass 241 Hz (33 nF, 20 k), just under the speaker's 250 Hz Fs.
+- With the 88 dB Visaton speaker, 0.29 W is about 83 dB at 1 m.
+- High-pass 241 Hz (33 nF, 20 k). The Visaton speaker resonates at 220 Hz, so the corner now sits just above Fs rather than just below; no part change is needed.
 - The Si4732 output level these figures rest on (80 mVrms at 22.5 kHz deviation) is from memory of the Si473x datasheet. Confirm it at bring-up.
 
 ## Board
@@ -95,11 +96,12 @@ Design-decision notes for each circuit block are printed on the schematic itself
 
 ## Speaker and back cover
 
-- The speaker mounts on the back with 4 x M4 screws and nuts through the 53 mm hole pattern, cone facing the grille. A thin foam or rubber gasket between the frame and the board stops buzzing and seals the front.
-- Solder a JST PH 2-pin lead to the speaker lugs and plug it into J5 (marked SPKR on the back). Polarity does not matter for a single speaker.
+- The speaker mounts on the back with 4 x M4 x 10 mm screws and nuts through the 53 mm hole pattern (the Visaton pattern is 53.4 mm; its 4.5 x 5.8 mm slots absorb the difference), cone facing the grille. Put a 1 to 2 mm foam ring between the frame and the board: the cone can move 1.5 mm toward the board, and the ring also stops buzzing. Turn the terminal tabs toward J5.
+- The speaker has 2.8 x 0.5 mm flat tabs. Fit 2.8 mm (0.110 in) female push-on terminals to a JST PH 2-pin lead and plug it into J5 (marked SPKR on the back); no soldering is needed. Polarity does not matter for a single speaker.
 - Grille: 121 holes of 3.0 mm, 34.7 % of a 56 mm cone area.
-- **Recommended back volume: about 0.4 litre, sealed.** A cover over the whole back of the board with 34 mm inside depth gives roughly that after the speaker, holder and parts are subtracted, and 34 mm is also the minimum depth to clear the 31 mm speaker.
-- This is an estimate. The speaker datasheet gives no Thiele-Small parameters, so the box resonance cannot be calculated. A smaller box will raise the resonance above 250 Hz and thin the bass; bigger is safe. Loosely fill it with polyester wadding.
+- **Recommended back volume: as large as practical, and at least 0.5 litre; a vented or open back is also fine.** A cover over the whole back of the board needs 35 mm inside depth to clear the 32 mm speaker, which gives roughly 0.4 litre after the speaker, holder and parts are subtracted, so go deeper if you can.
+- Reason: Visaton gives Vas 0.3 litre and Qts 1.22. In a sealed 0.4 litre box that works out to a resonance near 290 Hz with a peak of several dB, which sounds boomy and thin. This driver is intended for large or leaky enclosures. Loosely fill a sealed cover with polyester wadding.
+- The back silkscreen still reads "SPEAKER FS66W04100-H31"; the boards were made before the change. The footprint is the same.
 - The cover fixes to the four M3 corner holes. A 2.5 mm band along the board edge is kept free for the cover wall (drawn on the Cmts.User layer). The cover needs openings for the SMA, the jack and the battery holder, or a removable lid over the holder.
 
 ## Things to verify on the first board
@@ -130,8 +132,8 @@ An **SMA male (standard polarity, not RP-SMA) telescopic whip for 88-108 MHz**, 
 
 ## Other items to buy
 
-- Speaker FS66W04100-H31, LCSC C19191053 (not in the JLC assembly order)
-- JST PH 2-pin lead, 4 x M4 x 10 mm screws and nuts for the speaker
+- Speaker: Visaton FRS 7 - 4 Ohm, Art. No. 2011 (not the 8 ohm Art. No. 2012). Not in the JLC assembly order.
+- JST PH 2-pin lead, two 2.8 mm female push-on terminals, 4 x M4 x 10 mm screws and nuts, and a foam ring for the speaker
 - OLED module, standoffs and screws as above
 - Two knobs for 6 mm flatted shafts, 3 AA cells
 - SMA male telescopic FM antenna
