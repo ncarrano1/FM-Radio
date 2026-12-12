@@ -1,5 +1,5 @@
 ** Drc report for fm_radio.kicad_pcb **
-** Created on 2026-11-25T03:06:05 **
+** Created on 2026-12-11T21:09:16 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
