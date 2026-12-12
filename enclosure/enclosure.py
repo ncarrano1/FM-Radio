@@ -175,7 +175,7 @@ def make_front():
     sx, sy = SW
     f = f.union(box(sx - 8.5, sy - 7.2, BW + GAP + 0.01, sy + 7.6, 5.4, ZF_IN + 0.01))
     f = f.cut(box(sx - 6.9, sy - 5.6, X1 + 1, sy + 6.0, 7.0, ZF_OUT + 1))
-    f = f.cut(box(sx - 1.6, sy - 3.4, sx + 1.6, sy + 3.4, 4.0, 8.0))                  # lever slot
+    f = f.cut(box(sx - 2.5, sy - 3.4, sx + 1.6, sy + 3.4, 4.0, 8.0))                  # lever slot (widened left: measured lever edge is 0.9 mm left of the datasheet position)
     # headphone jack slot in the right wall
     f = f.cut(box(BW + GAP - 0.5, JACK_Y - 3.3, X1 + 1, JACK_Y + 3.3, -1, JACK_Z + 3.4))
     f = edge_cuts(f)
@@ -191,7 +191,7 @@ def make_front():
 
 
 # ------------------------------------------------------------------ what the covers must clear
-def keepouts(foam=2.0, knob_bottom=7.0):
+def keepouts(foam=2.0, knob_bottom=7.0, spk_depth=31.0, cells_top=16.0, oled_top=15.25, lever_top=8.6):
     geo = json.load(open(os.path.join(HERE, 'board_geometry.json')))
     k = {}
     k['pcb'] = box(0, 0, BW, BH, -TP, 0, 3.0)
@@ -208,7 +208,7 @@ def keepouts(foam=2.0, knob_bottom=7.0):
         else: low = s if low is None else low.union(s)
     k['smd_front'] = low
     k['oled_pcb'] = box(OLED[0], OLED[1], OLED[2], OLED[3], 11.0, 12.2)
-    k['oled_frame'] = box(76.95, 8.1, 139.05, 46.9, 12.2, 15.05)
+    k['oled_frame'] = box(76.95, 8.1, 139.05, 46.9, 12.2, oled_top)
     k['oled_header'] = box(72, 21, 77, 34, 12.2, 14.2)
     k['oled_flex'] = box(97, 46, 119, 50, 11.0, 13.5)
     for i, (x, y) in enumerate(OLED_POSTS):
@@ -216,17 +216,17 @@ def keepouts(foam=2.0, knob_bottom=7.0):
     for i, (x, y) in enumerate(KNOBS):
         k[f'shaft{i}'] = cyl(x, y, 0, 20.0, 3.6)
         k[f'knob{i}'] = cyl(x, y, knob_bottom, knob_bottom + 15.5, 10.0)
-    k['switch_lever'] = box(SW[0] - 1.0, SW[1] - 2.0, SW[0] + 1.0, SW[1] + 2.0, 4.7, 8.7)
+    k['switch_lever'] = box(SW[0] - 1.9, SW[1] - 2.0, SW[0] + 1.0, SW[1] + 2.0, 4.7, lever_top)
     k['jack_collar'] = cylx(BW, BW + 2.0, JACK_Y, JACK_Z, 2.5)
     k['sma'] = box(SMA_X - 3.25, -1.6, SMA_X + 3.25, 0, -4.05, 2.45).union(cyly(-11.6, -1.6, SMA_X, -0.8, 3.2)) \
         .union(box(SMA_X - 3.1, 0, SMA_X + 3.1, 4.4, -TP - 1.0, 1.0))
     for i, (sx, sy) in enumerate(((-26.5, -26.5), (26.5, -26.5), (-26.5, 26.5), (26.5, 26.5))):
         k[f'm4_{i}'] = cyl(SPK[0] + sx, SPK[1] + sy, 0, 4.0, 3.6).union(cyl(SPK[0] + sx, SPK[1] + sy, -TP - foam - 5.0, -TP, 4.0))
     k['speaker'] = box(SPK[0] - 33.25, SPK[1] - 33.25, SPK[0] + 33.25, SPK[1] + 33.25, -TP - foam - 1.5, -TP) \
-        .union(cyl(SPK[0], SPK[1], -TP - foam - 32.0, -TP - foam, 31.0))
+        .union(cyl(SPK[0], SPK[1], -TP - spk_depth, -TP - foam, 31.0))
     k['holder'] = box(*HOLDER[:2], *HOLDER[2:], -TP - 15.2, -TP)
     for cy_ in (12.2, 27.5, 42.8):
-        k['holder'] = k['holder'].union(cylx(82.0, 134.5, cy_, -TP - 9.1, 7.15))
+        k['holder'] = k['holder'].union(cylx(82.0, 134.5, cy_, -TP - (cells_top - 7.15), 7.15))
     k['spk_conn'] = box(75.0, 54.7, 82.0, 60.3, -TP - 10.0, -TP)
     k['tht_stubs'] = box(85.9, 66.8, 103.6, 81.2, -TP - 2.5, -TP).union(box(118.9, 66.8, 136.6, 81.2, -TP - 2.5, -TP)) \
         .union(box(140.8, 51.5, 146.2, 62.5, -TP - 2.5, -TP)).union(box(72.6, 21.8, 76.4, 33.2, -TP - 2.5, -TP))

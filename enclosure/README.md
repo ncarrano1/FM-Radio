@@ -4,7 +4,7 @@ Three printed parts that wrap the REV A board: a back cover, a battery door and 
 Outside size is 156.6 x 106.6 x 60.4 mm.
 
 **Status: designed in CAD and checked against a model of the board. Not yet printed or test-fitted.**
-Check the measurements listed under "Measure before ordering" first.
+The main clearances have been checked against caliper measurements of the built radio; see "Measurements".
 
 | Front | Back |
 |---|---|
@@ -70,25 +70,34 @@ Reflashing needs the front cover off: there is no opening over the SWD header.
 
 Thinnest features: 1.1 mm (joint lip), 1.4 mm (rim), 1.6 mm (duct ring and switch-bay walls), 1.8 mm (bay floor), 2.0 mm (front panel), 2.8 mm (walls).
 
-## Measure before ordering
+## Measurements
 
-The model uses datasheet and layout dimensions, not measurements of the built radio. Check these with calipers:
+Caliper measurements of the built radio (December 2026) against what the model allows:
 
-| What | Model assumes | Limit |
+| What | Measured | Limit in the model | Clearance |
+|---|---|---|---|
+| Top of the OLED's metal frame above the main board | 15.25 mm | under 15.8 mm | 0.75 mm to the inside of the panel |
+| Back of the speaker magnet below the back of the board, with foam | 31 mm | under 37.5 mm | 7 mm |
+| Top of the AA cells below the back of the board | 16.0 mm | under 17.2 mm | 1.4 mm to the bay floor |
+| Battery holder outline | matches the PCB silkscreen | about +/-2 mm | |
+| Power switch lever: right edge from the right board edge | 6.4 mm | slot spans 4.9 to 9.0 mm | see note |
+| Power switch lever tip above the board | 8.6 mm | | stands 1.6 mm above the bay floor |
+
+Note on the switch: the datasheet puts the 2 mm wide lever centred on the switch, which would put its right edge 5.5 mm from the board edge.
+The measured 6.4 mm is 0.9 mm further left. The slot was widened to the left so it fits either position.
+
+Not measured; the model uses datasheet values:
+
+| What | Model assumes | Allowance |
 |---|---|---|
-| Top of the OLED's metal frame above the main board | 15.05 mm | must be under 15.8 mm |
-| Back of the speaker magnet below the back of the board | 34 mm (32 mm speaker + 2 mm foam) | must be under 37.5 mm |
-| Top of the AA cells below the back of the board | 16.2 mm | must be under 17.2 mm |
-| Battery holder outline | 4.25 to 50.75 mm from the top edge, 79.15 to 136.85 mm from the left edge (front view) | door opening allows about +/-2 mm |
 | Knob diameter | 20.0 mm | hole is 22.5 mm |
 | Shaft tip above the board | 20 mm | knobs must be able to sit with their base at 9 mm |
-| Power switch lever | centre 6.5 mm from the right edge and 57 mm from the top; tip 8.7 mm above the board | slot allows +/-0.6 mm sideways |
 | SMA jack flange | 6.5 mm square, centred on the board thickness, centre 14 mm from the left edge | notch is 8 mm wide |
 | Headphone jack collar | 5 mm diameter, centre 86.5 mm from the top and 2.5 mm above the board, 2 mm past the edge | slot is 6.6 mm wide |
 | Anything on the back within 2 mm of the board edge | nothing except the SMA legs and the jack peg, which are cut out | ledge needs it clear |
 | Board outline | 150.0 x 100.0 mm | cavity is 151.0 x 101.0 mm |
 
-If any of these differ, change the matching constant at the top of `enclosure.py` and re-run it.
+To change anything, edit the matching constant at the top of `enclosure.py` and re-run it.
 
 ## Regenerating
 
