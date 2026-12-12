@@ -2,6 +2,14 @@
 
 MCU-controlled FM stereo receiver: Si4732-A10 + STM32G030C8T6 + plug-in 2.42" SSD1309 OLED, 3xAA, class-AB speaker amp and stereo headphone output. Designed for full assembly by JLCPCB.
 
+![The built radio tuned to 101.7 MHz](docs/fm_radio_built.jpg)
+
+**Status: built and working (REV A, December 2026).** Tuning, seek, volume, mute, stereo indication, RDS name and text, the signal meter, headphone switching and settings memory have all been checked on the first board.
+
+| Front | Back |
+|---|---|
+| ![3D render, front](render_front_3d.png) | ![3D render, back](render_back_3d.png) |
+
 ## Block diagram
 
 ```mermaid
@@ -49,7 +57,7 @@ flowchart LR
 
 Solid arrows are signals; dotted arrows are power.
 
-Status: schematic, layout (150 x 100 mm, 2 layers) and firmware are done; the board has not been built or tested yet. See DESIGN_NOTES.md for part choices, the OLED pinout warning, speaker enclosure, bring-up steps and what to verify on the first board.
+See DESIGN_NOTES.md for part choices, the OLED pinout warning, the speaker and back cover, bring-up results and build notes.
 
 - `fm_radio.kicad_sch`, `fm_radio.kicad_pcb` - KiCad 10 project (`fm_radio_schematic.pdf` is the printable schematic)
 - `fm_radio.pretty`, `fm_radio.kicad_sym`, `3d/` - project footprints, symbols and placeholder 3D models

@@ -1,6 +1,8 @@
 # fm_radio REV A: design notes
 
-Status on 2026-11-25: schematic, layout, firmware and fab outputs are done. No board has been built, so everything under "Bring-up" is still to be proven.
+Status on 2026-12-11: **REV A is built and working.** The first board was assembled by JLCPCB, finished by hand as described under "Build notes", and flashed with the firmware in this repo without changes.
+
+![The built radio](docs/fm_radio_built.jpg)
 
 ## Block diagram
 
@@ -104,13 +106,29 @@ Design-decision notes for each circuit block are printed on the schematic itself
 - The back silkscreen still reads "SPEAKER FS66W04100-H31"; the boards were made before the change. The footprint is the same.
 - The cover fixes to the four M3 corner holes. A 2.5 mm band along the board edge is kept free for the cover wall (drawn on the Cmts.User layer). The cover needs openings for the SMA, the jack and the battery holder, or a removable lid over the holder.
 
-## Things to verify on the first board
+## First-board results (2026-12-11)
 
-- **Battery holder footprint.** Pin spacing is 15 +/- 3 mm on the drawing and the distance from the end was estimated at 2 mm. Polarity was read from the drawing. Check with a meter before fitting cells; the P-FET protects the board if it is reversed. The holder has only two wire pins, so fix it with double-sided foam tape.
-- **SMA footprint.** The datasheet's leg dimensions are ambiguous; ground pads were sized to cover both readings.
-- **Jack pinout.** Tip, ring and sleeve were inferred from contact positions. Check continuity with a plug inserted.
-- **Slide switch and jack footprints** were drawn from datasheets and not tried against parts.
-- **CPL rotations.** Only U1 was checked against JLC's footprint. Check U2-U5, Q1, the three electrolytics and J1-J3 in JLC's placement preview.
+Confirmed working on the first board:
+
+- Battery holder footprint and polarity, reverse-battery FET, 3.3 V rail (3.24 V measured by the ST-LINK).
+- SWD header pinout with the Nucleo / Adafruit 2743 / 1675 chain; the chip identified as STM32G03x and flashed first time.
+- Si4732 on I2C with the crystal clock: tuning in 200 kHz steps, seek, stereo indication, RDS station name and RadioText, signal bar and SNR.
+- OLED module (Hosyond, MC242GX layout) on M2.5 x 11 mm standoffs: pin order, hole pattern and height all fit.
+- Both encoders and their push switches, in the right direction.
+- Headphone jack pinout, both channels, and speaker shut-off when headphones are plugged in.
+- Speaker amp with the Visaton FRS 7 - 4 Ohm; frequency and volume restored after a power cycle.
+- CPL rotations: inferred correct for the ICs, since every function works. The electrolytic capacitors were not individually inspected.
+
+Not yet tested: the low-battery warning (needs run-down cells) and clipping at full volume on a scope.
+
+## Build notes
+
+- **JLC did not fit the SMA jack (J1).** A Superbat SMA female end-launch connector for 0.062 in boards was soldered on by hand; it fits the J1 pads.
+- The OLED was fitted with a 4-pin header on GND/VCC/SCL/SDA, leaving RES empty.
+- Standoffs: M2.5 x 11 mm brass female-female with M2.5 x 6 mm pan-head screws.
+- Speaker: Visaton FRS 7 - 4 Ohm on 4 x M4 screws, wires soldered to its tabs and plugged into J5 with a JST PH lead.
+- Knobs: 20 x 15.5 mm aluminium, 6 mm shaft, set screw. Antenna: 73 cm SMA-male telescopic whip.
+- Still unverified on paper: the slide switch footprint and ON/OFF labelling were drawn from the datasheet (they work as labelled on this board).
 
 ## Bring-up steps
 
