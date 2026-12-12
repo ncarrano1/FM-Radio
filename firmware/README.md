@@ -21,7 +21,7 @@ The last frequency and volume are written to flash 3 seconds after the last chan
 - large frequency digits with MHz
 - RDS station name (replaced by a volume bar for 1.5 s while the volume knob turns)
 - RDS RadioText, first 21 characters; `LOW BAT` on the right when the battery is under 3.3 V
-- signal bar (RSSI) and SNR in dB
+- bottom row: `RSSI` with a bar (full at 60 dBµV) and `SNR` in dB
 
 The OLED driver keeps a copy of what is on the glass and sends only the bytes that changed.
 

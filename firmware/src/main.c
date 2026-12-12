@@ -55,12 +55,12 @@ static void draw(void)
     strncpy(s, si_rds_text(), 21); s[21] = 0;
     oled_text(0, 47, s, 1);
 
-    /* signal bar: RSSI 0..60 dBuV, plus SNR in dB */
-    oled_text(0, 57, "SIG", 1);
-    oled_frame(22, 57, 64, 7);
-    oled_fill(24, 59, (st.rssi > 60 ? 60 : st.rssi), 3, 1);
-    snprintf(s, sizeof s, "%2ddB", st.snr > 99 ? 99 : st.snr);
-    oled_text(92, 57, s, 1);
+    /* bottom row, 128 px: "RSSI" + bar (0..60 dBuV over 46 px), then "SNR nndB" */
+    oled_text(0, 57, "RSSI", 1);
+    oled_frame(26, 57, 50, 7);
+    oled_fill(28, 59, (st.rssi > 60 ? 60 : st.rssi) * 46 / 60, 3, 1);
+    snprintf(s, sizeof s, "SNR %2ddB", st.snr > 99 ? 99 : st.snr);
+    oled_text(80, 57, s, 1);
     if (batt_low) oled_text(86, 47, "LOW BAT", 1);
 
     oled_flush();                                         /* sends nothing if the image is unchanged */
