@@ -18,6 +18,16 @@ MCU-controlled FM stereo receiver: Si4732-A10 + STM32G030C8T6 + plug-in 2.42" SS
 
 ![Firmware block diagram](docs/firmware_block_diagram.svg)
 
+## Enclosure
+
+A 3D-printable case in three parts: back cover, battery door and front cover. It is designed and checked against a model of the board and caliper measurements of the built radio, but has not been printed yet. Files and print notes are in [`enclosure/`](enclosure/README.md).
+
+| Front | Back |
+|---|---|
+| ![Enclosure, front](enclosure/renders/enclosure_front.png) | ![Enclosure, back](enclosure/renders/enclosure_back.png) |
+
+![Enclosure, exploded view](enclosure/renders/enclosure_exploded.png)
+
 See DESIGN_NOTES.md for part choices, the OLED pinout warning, the speaker and back cover, bring-up results and build notes.
 
 - `fm_radio.kicad_sch`, `fm_radio.kicad_pcb` - KiCad 10 project (`fm_radio_schematic.pdf` is the printable schematic)
