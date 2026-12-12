@@ -22,6 +22,7 @@ See DESIGN_NOTES.md for part choices, the OLED pinout warning, the speaker and b
 
 - `fm_radio.kicad_sch`, `fm_radio.kicad_pcb` - KiCad 10 project (`fm_radio_schematic.pdf` is the printable schematic)
 - `fm_radio.pretty`, `fm_radio.kicad_sym`, `3d/` - project footprints, symbols and placeholder 3D models
+- `enclosure/` - 3D-printable back cover, battery door and front cover (STEP, STL, CadQuery source); see `enclosure/README.md`
 - `firmware/` - PlatformIO project; see `firmware/README.md` for build and flashing steps
 - `drc_report.txt`, `erc_report.txt`, `trace_width_check.txt` - check outputs
 - `fm_radio_BOM_checkpoint1.md` - part selection with JLC stock as of 2026-11-25 (written before the schematic; the schematic is authoritative)
