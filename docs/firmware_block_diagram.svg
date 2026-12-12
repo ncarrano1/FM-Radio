@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" width="960" height="626" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="FM radio firmware block diagram">
+<title>FM radio firmware block diagram</title>
+<defs>
+<marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#0969da"/></marker>
+<marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1a7f37"/></marker>
+<marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#8250df"/></marker>
+<marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#bc4c00"/></marker>
+<marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#9a6700"/></marker>
+<marker id="a-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#bf3989"/></marker>
+<marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#6e7781"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="625" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="12" y="12" width="936" height="172" rx="8" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="26" y="30" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#57606a">APPLICATION · main.c</text>
+<rect x="12" y="198" width="936" height="132" rx="8" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="26" y="216" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#57606a">MODULES</text>
+<rect x="12" y="344" width="936" height="92" rx="8" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="26" y="362" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#57606a">CUBE HAL</text>
+<rect x="12" y="450" width="936" height="102" rx="8" fill="#f6f8fa" stroke="#d8dee4"/>
+<text x="26" y="468" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#57606a">HARDWARE</text>
+<text x="480" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">One main loop: each task runs on its own interval</text>
+<rect x="32" y="68" width="208" height="44" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.3"/>
+<text x="136.0" y="87.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Tune and seek</text>
+<text x="136.0" y="102.5" text-anchor="middle" font-size="11.5" fill="#424a53">TUNING knob and push</text>
+<rect x="258" y="68" width="208" height="44" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.3"/>
+<text x="362.0" y="87.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Volume and mute</text>
+<text x="362.0" y="102.5" text-anchor="middle" font-size="11.5" fill="#424a53">VOLUME knob and push</text>
+<rect x="484" y="68" width="208" height="44" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="1.3"/>
+<text x="588.0" y="87.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Signal quality</text>
+<text x="588.0" y="102.5" text-anchor="middle" font-size="11.5" fill="#424a53">RSSI, SNR, stereo · 300 ms</text>
+<rect x="710" y="68" width="208" height="44" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="1.3"/>
+<text x="814.0" y="87.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">RDS</text>
+<text x="814.0" y="102.5" text-anchor="middle" font-size="11.5" fill="#424a53">station name, text · 40 ms</text>
+<rect x="32" y="122" width="208" height="44" rx="7" fill="#ffeff7" stroke="#bf3989" stroke-width="1.3"/>
+<text x="136.0" y="141.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Battery gauge</text>
+<text x="136.0" y="156.5" text-anchor="middle" font-size="11.5" fill="#424a53">every 2 s</text>
+<rect x="258" y="122" width="208" height="44" rx="7" fill="#ffeff7" stroke="#bf3989" stroke-width="1.3"/>
+<text x="362.0" y="141.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Audio routing</text>
+<text x="362.0" y="156.5" text-anchor="middle" font-size="11.5" fill="#424a53">amp off on retune, mute, plug</text>
+<rect x="484" y="122" width="208" height="44" rx="7" fill="#fff8c5" stroke="#9a6700" stroke-width="1.3"/>
+<text x="588.0" y="141.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Save settings</text>
+<text x="588.0" y="156.5" text-anchor="middle" font-size="11.5" fill="#424a53">3 s after the last change</text>
+<rect x="710" y="122" width="208" height="44" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.3"/>
+<text x="814.0" y="141.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Redraw screen</text>
+<text x="814.0" y="156.5" text-anchor="middle" font-size="11.5" fill="#424a53">every 50 ms</text>
+<rect x="32" y="224" width="160" height="92" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="2.2"/>
+<text x="112.0" y="253.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">input.c</text>
+<text x="112.0" y="268.5" text-anchor="middle" font-size="11.5" fill="#424a53">encoders and buttons</text>
+<text x="112.0" y="282.5" text-anchor="middle" font-size="11.5" fill="#424a53">quadrature decode</text>
+<text x="112.0" y="296.5" text-anchor="middle" font-size="11.5" fill="#424a53">20 ms debounce, long press</text>
+<rect x="32" y="368" width="160" height="54" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.3"/>
+<text x="112.0" y="392.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">SysTick · GPIO</text>
+<text x="112.0" y="407.5" text-anchor="middle" font-size="11.5" fill="#424a53">1 kHz sampling</text>
+<rect x="32" y="476" width="160" height="62" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.3"/>
+<text x="112.0" y="504.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Encoders</text>
+<text x="112.0" y="519.5" text-anchor="middle" font-size="11.5" fill="#424a53">TUNING · VOLUME</text>
+<path d="M112.0,224 L112.0,184" fill="none" stroke="#8250df" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<path d="M112.0,368 L112.0,316" fill="none" stroke="#8250df" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<path d="M112.0,476 L112.0,422" fill="none" stroke="#8250df" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-purple)"/>
+<rect x="216" y="224" width="160" height="92" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="2.2"/>
+<text x="296.0" y="253.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">si4732.c</text>
+<text x="296.0" y="268.5" text-anchor="middle" font-size="11.5" fill="#424a53">Si4732 driver</text>
+<text x="296.0" y="282.5" text-anchor="middle" font-size="11.5" fill="#424a53">tune, seek, signal quality</text>
+<text x="296.0" y="296.5" text-anchor="middle" font-size="11.5" fill="#424a53">RDS name and text decode</text>
+<rect x="216" y="368" width="160" height="54" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="1.3"/>
+<text x="296.0" y="392.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">I2C1</text>
+<text x="296.0" y="407.5" text-anchor="middle" font-size="11.5" fill="#424a53">100 kHz</text>
+<rect x="216" y="476" width="160" height="62" rx="7" fill="#ddf4ff" stroke="#0969da" stroke-width="1.3"/>
+<text x="296.0" y="504.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Si4732-A10</text>
+<text x="296.0" y="519.5" text-anchor="middle" font-size="11.5" fill="#424a53">FM + RDS receiver</text>
+<path d="M296.0,184 L296.0,224" fill="none" stroke="#0969da" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<path d="M296.0,316 L296.0,368" fill="none" stroke="#0969da" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<path d="M296.0,422 L296.0,476" fill="none" stroke="#0969da" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+<rect x="400" y="224" width="160" height="92" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="2.2"/>
+<text x="480.0" y="253.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">ssd1309.c</text>
+<text x="480.0" y="268.5" text-anchor="middle" font-size="11.5" fill="#424a53">display driver</text>
+<text x="480.0" y="282.5" text-anchor="middle" font-size="11.5" fill="#424a53">frame buffer, 5×7 font</text>
+<text x="480.0" y="296.5" text-anchor="middle" font-size="11.5" fill="#424a53">sends only changed bytes</text>
+<rect x="400" y="368" width="160" height="54" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.3"/>
+<text x="480.0" y="392.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">I2C2</text>
+<text x="480.0" y="407.5" text-anchor="middle" font-size="11.5" fill="#424a53">400 kHz</text>
+<rect x="400" y="476" width="160" height="62" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.3"/>
+<text x="480.0" y="504.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">SSD1309 OLED</text>
+<text x="480.0" y="519.5" text-anchor="middle" font-size="11.5" fill="#424a53">128 × 64</text>
+<path d="M480.0,184 L480.0,224" fill="none" stroke="#1a7f37" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M480.0,316 L480.0,368" fill="none" stroke="#1a7f37" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<path d="M480.0,422 L480.0,476" fill="none" stroke="#1a7f37" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="584" y="224" width="160" height="92" rx="7" fill="#fff8c5" stroke="#9a6700" stroke-width="2.2"/>
+<text x="664.0" y="253.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">settings.c</text>
+<text x="664.0" y="268.5" text-anchor="middle" font-size="11.5" fill="#424a53">settings store</text>
+<text x="664.0" y="282.5" text-anchor="middle" font-size="11.5" fill="#424a53">frequency and volume</text>
+<text x="664.0" y="296.5" text-anchor="middle" font-size="11.5" fill="#424a53">append log, rare erases</text>
+<rect x="584" y="368" width="160" height="54" rx="7" fill="#fff8c5" stroke="#9a6700" stroke-width="1.3"/>
+<text x="664.0" y="392.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">FLASH</text>
+<text x="664.0" y="407.5" text-anchor="middle" font-size="11.5" fill="#424a53">program · erase</text>
+<rect x="584" y="476" width="160" height="62" rx="7" fill="#fff8c5" stroke="#9a6700" stroke-width="1.3"/>
+<text x="664.0" y="504.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Flash page 31</text>
+<text x="664.0" y="519.5" text-anchor="middle" font-size="11.5" fill="#424a53">last 2 KB of 64 KB</text>
+<path d="M664.0,184 L664.0,224" fill="none" stroke="#9a6700" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-amber)" marker-start="url(#a-amber)"/>
+<path d="M664.0,316 L664.0,368" fill="none" stroke="#9a6700" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-amber)" marker-start="url(#a-amber)"/>
+<path d="M664.0,422 L664.0,476" fill="none" stroke="#9a6700" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-amber)" marker-start="url(#a-amber)"/>
+<rect x="768" y="224" width="160" height="92" rx="7" fill="#ffeff7" stroke="#bf3989" stroke-width="2.2"/>
+<text x="848.0" y="253.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">board.c</text>
+<text x="848.0" y="268.5" text-anchor="middle" font-size="11.5" fill="#424a53">board support</text>
+<text x="848.0" y="282.5" text-anchor="middle" font-size="11.5" fill="#424a53">clocks, pins, battery volts</text>
+<text x="848.0" y="296.5" text-anchor="middle" font-size="11.5" fill="#424a53">amp enable, plug detect</text>
+<rect x="768" y="368" width="160" height="54" rx="7" fill="#ffeff7" stroke="#bf3989" stroke-width="1.3"/>
+<text x="848.0" y="399.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">ADC · GPIO</text>
+<rect x="768" y="476" width="160" height="62" rx="7" fill="#ffeff7" stroke="#bf3989" stroke-width="1.3"/>
+<text x="848.0" y="497.5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2328">Board signals</text>
+<text x="848.0" y="512.5" text-anchor="middle" font-size="11.5" fill="#424a53">battery ÷2, amp shutdown</text>
+<text x="848.0" y="526.5" text-anchor="middle" font-size="11.5" fill="#424a53">jack switch</text>
+<path d="M848.0,184 L848.0,224" fill="none" stroke="#bf3989" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-pink)" marker-start="url(#a-pink)"/>
+<path d="M848.0,316 L848.0,368" fill="none" stroke="#bf3989" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-pink)" marker-start="url(#a-pink)"/>
+<path d="M848.0,422 L848.0,476" fill="none" stroke="#bf3989" stroke-width="1.9" stroke-linejoin="round" marker-end="url(#a-pink)" marker-start="url(#a-pink)"/>
+<rect x="30" y="571" width="22" height="14" rx="4" fill="#fbefff" stroke="#8250df" stroke-width="1.3"/>
+<text x="59" y="582" text-anchor="start" font-size="11" fill="#1f2328">input</text>
+<rect x="135" y="571" width="22" height="14" rx="4" fill="#ddf4ff" stroke="#0969da" stroke-width="1.3"/>
+<text x="164" y="582" text-anchor="start" font-size="11" fill="#1f2328">radio</text>
+<rect x="238" y="571" width="22" height="14" rx="4" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.3"/>
+<text x="267" y="582" text-anchor="start" font-size="11" fill="#1f2328">display</text>
+<rect x="353" y="571" width="22" height="14" rx="4" fill="#fff8c5" stroke="#9a6700" stroke-width="1.3"/>
+<text x="382" y="582" text-anchor="start" font-size="11" fill="#1f2328">settings</text>
+<rect x="474" y="571" width="22" height="14" rx="4" fill="#ffeff7" stroke="#bf3989" stroke-width="1.3"/>
+<text x="503" y="582" text-anchor="start" font-size="11" fill="#1f2328">board</text>
+<text x="30" y="606" text-anchor="start" font-size="11" fill="#57606a">Arrows show the direction data flows. Each task is colored by the path it mainly uses. HAL is the STM32Cube library. Firmware uses 14 KB of the 62 KB available.</text>
+</svg>

@@ -10,52 +10,13 @@ MCU-controlled FM stereo receiver: Si4732-A10 + STM32G030C8T6 + plug-in 2.42" SS
 |---|---|
 | ![3D render, front](render_front_3d.png) | ![3D render, back](render_back_3d.png) |
 
-## Block diagram
+## Hardware
 
-```mermaid
-flowchart LR
-    ANT(["SMA antenna"]) --> RFIN["Input network<br/>ESD diode, 56 nH, 1 nF"] --> SI["Si4732-A10<br/>FM + RDS receiver<br/>32.768 kHz crystal"]
+![Hardware block diagram](docs/hardware_block_diagram.svg)
 
-    subgraph CTRL ["Control"]
-        MCU["STM32G030C8T6"]
-        ENC1["TUNING encoder<br/>push: seek"]
-        ENC2["VOLUME encoder<br/>push: mute"]
-        OLED["2.42 in SSD1309 OLED<br/>plug-in module"]
-        SWD["SWD header"]
-    end
+## Firmware
 
-    subgraph AUDIO ["Audio"]
-        SPKAMP["TPA6211A1<br/>class-AB speaker amp"]
-        HPAMP["LM4808<br/>stereo headphone amp"]
-        SPK(["Speaker<br/>66 mm, 4 ohm"])
-        JACK(["3.5 mm jack"])
-    end
-
-    subgraph POWER ["Power"]
-        BAT(["3 x AA"]) --> PSW["Power switch<br/>reverse-battery FET"]
-        PSW --> LDO["TPS7A2033<br/>3.3 V LDO"]
-        PSW --> FILT["10 uH + 220 uF<br/>audio rail filter"]
-    end
-
-    SI -->|"L + R"| SPKAMP --> SPK
-    SI -->|"L / R"| HPAMP --> JACK
-    MCU <-->|"I2C, reset"| SI
-    MCU -->|"I2C"| OLED
-    ENC1 --> MCU
-    ENC2 --> MCU
-    SWD <--> MCU
-    MCU -->|"shutdown"| SPKAMP
-    JACK -->|"plug detect"| MCU
-
-    LDO -.->|"3.3 V"| SI
-    LDO -.->|"3.3 V"| MCU
-    LDO -.->|"3.3 V"| OLED
-    FILT -.->|"battery rail"| SPKAMP
-    FILT -.->|"battery rail"| HPAMP
-    PSW -.->|"battery sense"| MCU
-```
-
-Solid arrows are signals; dotted arrows are power.
+![Firmware block diagram](docs/firmware_block_diagram.svg)
 
 See DESIGN_NOTES.md for part choices, the OLED pinout warning, the speaker and back cover, bring-up results and build notes.
 
