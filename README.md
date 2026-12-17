@@ -20,7 +20,9 @@ MCU-controlled FM stereo receiver: Si4732-A10 + STM32G030C8T6 + plug-in 2.42" SS
 
 ## Enclosure
 
-A 3D-printable case in three parts: back cover, battery door and front cover. It is designed and checked against a model of the board and caliper measurements of the built radio, but has not been printed yet. Files and print notes are in [`enclosure/`](enclosure/README.md).
+A 3D-printable case in three parts: back cover, battery door and front cover, designed against a model of the board and caliper measurements of the built radio. Files and print notes are in [`enclosure/`](enclosure/README.md).
+
+![The radio in its printed enclosure, tuned to 101.7 MHz](docs/fm_radio_enclosure.jpg)
 
 | Front | Back |
 |---|---|
